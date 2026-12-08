@@ -1,0 +1,25 @@
+@model Academico.Models.Aluno
+@{
+    ViewData["Title"] = "Editando Aluno";
+}
+<h1>Edição</h1>
+<h4>Aluno</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="AlunoID" />
+            <partial name="_AlunoForm" />
+            <div class="mb-3">
+                <input type="submit" value="Gravar Alterações" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+<div>
+    <a asp-action="Index">Retornar para a lista de alunos</a>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

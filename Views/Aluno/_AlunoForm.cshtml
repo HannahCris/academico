@@ -1,0 +1,56 @@
+@model Academico.Models.Aluno
+@{
+    var ufs = new[] { "AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG",
+                      "PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO" };
+}
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Nome" class="form-label"></label>
+    <input asp-for="Nome" class="form-control" placeholder="Nome completo" />
+    <span asp-validation-for="Nome" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" type="email" class="form-control" placeholder="nome@dominio.com" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Telefone" class="form-label"></label>
+    <input asp-for="Telefone" class="form-control" data-mask="telefone"
+           maxlength="15" inputmode="tel" placeholder="(24) 99999-9999" />
+    <span asp-validation-for="Telefone" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Endereco" class="form-label"></label>
+    <input asp-for="Endereco" class="form-control" />
+    <span asp-validation-for="Endereco" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Complemento" class="form-label"></label>
+    <input asp-for="Complemento" class="form-control" placeholder="Opcional" />
+    <span asp-validation-for="Complemento" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Bairro" class="form-label"></label>
+    <input asp-for="Bairro" class="form-control" />
+    <span asp-validation-for="Bairro" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Municipio" class="form-label"></label>
+    <input asp-for="Municipio" class="form-control" />
+    <span asp-validation-for="Municipio" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Uf" class="form-label"></label>
+    <select asp-for="Uf" class="form-select" asp-items="@(new SelectList(ufs))">
+        <option value="">[Selecione o estado]</option>
+    </select>
+    <span asp-validation-for="Uf" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Cep" class="form-label"></label>
+    <input asp-for="Cep" class="form-control" data-mask="cep"
+           maxlength="9" inputmode="numeric" placeholder="00000-000" />
+    <span asp-validation-for="Cep" class="text-danger"></span>
+</div>
